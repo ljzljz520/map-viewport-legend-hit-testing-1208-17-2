@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>图例检视窗</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #08121a; color: #cfe6f5;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  header { padding: 12px 18px; border-bottom: 1px solid #16324a; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+  h1 { font-size: 15px; margin: 0; font-weight: 600; color: #8fe3ff; letter-spacing: .02em; }
+  .hint { color: #5f87a0; }
+  main { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 14px; padding: 14px 18px; }
+  .stage { position: relative; min-width: 0; }
+  canvas { width: 100%; max-width: 1200px; height: auto; display: block; border-radius: 8px; background: #0e1a26; box-shadow: 0 0 0 1px #16324a, 0 18px 40px -24px #000; touch-action: none; cursor: crosshair; }
+  aside { display: flex; flex-direction: column; gap: 10px; }
+  .card { background: #0c1a26; border: 1px solid #16324a; border-radius: 8px; padding: 10px 12px; }
+  .card h2 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #5f87a0; font-weight: 600; }
+  .readout { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+  .readout b { color: #8fe3ff; font-weight: 600; }
+  .readout span { color: #b7d5e8; }
+  label.toggle { display: flex; gap: 8px; align-items: center; user-select: none; cursor: pointer; }
+  label.toggle input { accent-color: #37b6e0; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { background: #123248; color: #cfe6f5; border: 1px solid #1d4c6b; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button:hover { background: #174360; }
+  button:active { transform: translateY(1px); }
+  .perf { font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>图例检视窗 · 连续平移</h1>
+    <span class="hint">拖拽平移；点击画布做命中测试。露出多少就能点多少，屏外部分点不中。</span>
+  </header>
+  <main>
+    <div class="stage">
+      <canvas id="view"></canvas>
+    </div>
+    <aside>
+      <div class="card">
+        <h2>指针</h2>
+        <div class="readout">
+          <b>坐标</b><span id="r-xy">—</span>
+          <b>命中</b><span id="r-hit">—</span>
+          <b>图层</b><span id="r-sheet">—</span>
+          <b>可见裁片</b><span id="r-slice">—</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>平移</h2>
+        <div class="readout">
+          <b>pan</b><span id="r-pan">0, 0</span>
+        </div>
+        <label class="toggle" style="margin-top:8px">
+          <input id="upper" type="checkbox" />
+          上层图幅打开
+        </label>
+        <div class="buttons" style="margin-top:10px">
+          <button id="reset">复位</button>
+          <button id="pan-left">左移</button>
+          <button id="pan-right">右移</button>
+        </div>
+      </div>
+      <div class="card perf">
+        <h2>命中测试</h2>
+        <div class="readout">
+          <b>耗时</b><span id="r-ms">—</span>
+          <b>每帧裁片</b><span id="r-frames">—</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>地图导览</h2>
+        <div class="readout">
+          <b>进度</b><span id="r-tour">—</span>
+        </div>
+        <div class="buttons" style="margin-top:10px">
+          <button id="record">记录</button>
+          <button id="replay">重放</button>
+          <button id="step-fwd">下一步</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
